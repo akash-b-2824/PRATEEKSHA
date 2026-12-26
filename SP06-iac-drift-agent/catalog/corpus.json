@@ -1,0 +1,36 @@
+{
+  "modules": [
+    {"id": "network-vpc-basic", "kind": "module", "title": "Basic VPC with one private subnet",
+     "text": "Approved module. Creates a VPC and one private subnet with DNS support. No NAT gateway, no internet gateway. Network vpc private subnet low cost lab.",
+     "needs": ["network"], "source": "network", "approved": true,
+     "monthly_cost_usd": 0.0, "allowed_environments": ["sandbox", "dev"],
+     "assumptions": "VPC and subnets have no list price; no NAT or data processing charges."},
+    {"id": "network-nat-gateway", "kind": "module", "title": "VPC with NAT gateway",
+     "text": "Approved for production only. VPC private subnet with managed NAT gateway for outbound internet. Network vpc nat gateway egress.",
+     "needs": ["network"], "source": "network-nat", "approved": true,
+     "monthly_cost_usd": 32.85, "allowed_environments": ["prod"],
+     "assumptions": "NAT gateway $0.045/hour x 730h, excluding data processing."},
+    {"id": "storage-s3-secure", "kind": "module", "title": "Encrypted private S3 bucket",
+     "text": "Approved module. S3 bucket with public access block, AES256 server side encryption and versioning. Object storage bucket encrypted private low cost.",
+     "needs": ["storage"], "source": "storage", "approved": true,
+     "monthly_cost_usd": 0.46, "allowed_environments": ["sandbox", "dev", "prod"],
+     "assumptions": "20 GB stored at $0.023 per GB-month, requests negligible."},
+    {"id": "storage-s3-public-website", "kind": "module", "title": "Public static website bucket",
+     "text": "Not approved. Public S3 website bucket. Object storage bucket public website.",
+     "needs": ["storage"], "source": "storage-public", "approved": false,
+     "monthly_cost_usd": 0.5, "allowed_environments": ["sandbox"],
+     "assumptions": "20 GB stored."}
+  ],
+  "runbooks": [
+    {"id": "RB-DRIFT-01", "kind": "runbook", "title": "Refresh-only plans detect drift",
+     "text": "A refresh-only plan compares state with real resources and reports drift. It does not restore infrastructure. Drift detection refresh-only plan evidence."},
+    {"id": "RB-DRIFT-02", "kind": "runbook", "title": "Accept intentional drift by updating code",
+     "text": "When a console change is intentional and low risk, update the Terraform code or variables to include it, apply a refresh-only plan to sync state, then confirm the next plan is empty. Accept intentional drift update code tags."},
+    {"id": "RB-DRIFT-03", "kind": "runbook", "title": "Restore declared configuration with a normal plan",
+     "text": "When drift is unauthorized or unclassified, review a normal plan that reverts the resource to the declared configuration, get approval, apply the saved plan. Restore declared configuration normal plan apply."},
+    {"id": "RB-SEC-01", "kind": "runbook", "title": "Security relevant drift is always restored",
+     "text": "Changes to encryption, public access, versioning, ownership tags or deletions are security relevant. Never accept them as intentional drift. Restore them."},
+    {"id": "RB-APPLY-01", "kind": "runbook", "title": "Apply only reviewed saved plans",
+     "text": "Apply only a saved plan whose digest, account, workspace and expiry match the approval. If anything changed, re-plan and re-review. Never destroy in the lab without separate authorization."}
+  ]
+}

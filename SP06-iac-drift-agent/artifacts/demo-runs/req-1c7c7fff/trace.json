@@ -1,0 +1,860 @@
+[
+  {
+    "n": 1,
+    "ts": 1798317638.906,
+    "agent": "requirements",
+    "step": "validate_request",
+    "input": {
+      "owner": "akash",
+      "region": "us-east-1",
+      "environment": "sandbox",
+      "budget_usd_month": 20
+    },
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "request_id": "req-1c7c7fff",
+      "needs": [
+        "network",
+        "storage"
+      ],
+      "required_tags": {
+        "Owner": "akash",
+        "Environment": "sandbox",
+        "Project": "sp06",
+        "ManagedBy": "terraform"
+      }
+    }
+  },
+  {
+    "n": 2,
+    "ts": 1798317638.907,
+    "agent": "architecture",
+    "step": "select_modules",
+    "input": {
+      "needs": [
+        "network",
+        "storage"
+      ],
+      "environment": "sandbox",
+      "budget": 20.0
+    },
+    "evidence": [
+      {
+        "module": "network-vpc-basic",
+        "rag_score": 0.6308
+      },
+      {
+        "module": "storage-s3-secure",
+        "rag_score": 0.6896
+      }
+    ],
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "selected": [
+        "network-vpc-basic",
+        "storage-s3-secure"
+      ],
+      "rejected": [
+        {
+          "module_id": "network-nat-gateway",
+          "need": "network",
+          "reason": "not allowed in environment 'sandbox'"
+        },
+        {
+          "module_id": "storage-s3-public-website",
+          "need": "storage",
+          "reason": "module is not approved"
+        }
+      ],
+      "est_cost": 0.46
+    }
+  },
+  {
+    "n": 3,
+    "ts": 1798317638.92,
+    "agent": "iac",
+    "step": "generate_and_validate",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "tool": "terraform init/fmt/validate",
+      "workdir": "req-1c7c7fff"
+    },
+    "policy_decision": null,
+    "output": {
+      "files": [
+        "main.tf",
+        "modules/network/main.tf",
+        "modules/network/outputs.tf",
+        "modules/network/variables.tf",
+        "modules/storage/main.tf",
+        "modules/storage/outputs.tf",
+        "modules/storage/variables.tf",
+        "variables.tf",
+        "versions.tf",
+        "terraform.tfvars.json"
+      ],
+      "validation_ok": true
+    }
+  },
+  {
+    "n": 4,
+    "ts": 1798317638.924,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-01-initial",
+      "summary": {
+        "create": 6
+      }
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": false
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "17ca109e7ac2fa56a16b0d00e1b59563bc3b7a6d96ba42c347ad36ae5f054994"
+    }
+  },
+  {
+    "n": 5,
+    "ts": 1798317638.926,
+    "agent": "approval",
+    "step": "issue_approval",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "plan_id": "req-1c7c7fff-01-initial",
+      "digest": "17ca109e7ac2fa56a16b0d00e1b59563bc3b7a6d96ba42c347ad36ae5f054994",
+      "expires_at": 1798318538.925139
+    }
+  },
+  {
+    "n": 6,
+    "ts": 1798317638.927,
+    "agent": "execution",
+    "step": "apply_saved_plan",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "plan_id": "req-1c7c7fff-01-initial",
+      "digest": "17ca109e7ac2fa56a16b0d00e1b59563bc3b7a6d96ba42c347ad36ae5f054994",
+      "allow_destroy": false
+    },
+    "policy_decision": null,
+    "output": null
+  },
+  {
+    "n": 7,
+    "ts": 1798317638.931,
+    "agent": "execution",
+    "step": "apply_result",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "status": "applied",
+      "applied_changes": 6,
+      "new_serial": 1,
+      "mode": "normal",
+      "verification": {
+        "plan_empty": true,
+        "remaining_changes": [],
+        "explanation": "repeat plan has no changes"
+      }
+    }
+  },
+  {
+    "n": 8,
+    "ts": 1798317638.936,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-02-drift-refresh",
+      "summary": {}
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": true
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "3bbc26571df24c039cc63a9a89813dc9ee51c9310582737e5f7999b487afe479"
+    }
+  },
+  {
+    "n": 9,
+    "ts": 1798317638.94,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-03-drift-restore",
+      "summary": {
+        "update": 1
+      }
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": false
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "e48aeb8a75b63b58cf148dd1e258c3fa4b97f69bb1754c83285fabf90e9d4af4"
+    }
+  },
+  {
+    "n": 10,
+    "ts": 1798317638.944,
+    "agent": "drift",
+    "step": "interpret_plans",
+    "input": {
+      "intent": "intentional",
+      "refresh_plan": "req-1c7c7fff-02-drift-refresh",
+      "normal_plan": "req-1c7c7fff-03-drift-restore"
+    },
+    "evidence": [
+      {
+        "id": "RB-DRIFT-02",
+        "score": 0.5672
+      },
+      {
+        "id": "RB-SEC-01",
+        "score": 0.1649
+      }
+    ],
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "recommendation": "accept_update_code",
+      "rationale": "All drift is intentional and low risk: update code, sync state with a refresh-only apply, expect an empty plan."
+    }
+  },
+  {
+    "n": 11,
+    "ts": 1798317638.945,
+    "agent": "iac",
+    "step": "update_code_for_intentional_drift",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "extra_tags": {
+        "vpc": {
+          "CostCenter": "cc-1234"
+        }
+      }
+    }
+  },
+  {
+    "n": 12,
+    "ts": 1798317638.95,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-04-accept-sync",
+      "summary": {}
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": true
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "3bbc26571df24c039cc63a9a89813dc9ee51c9310582737e5f7999b487afe479"
+    }
+  },
+  {
+    "n": 13,
+    "ts": 1798317638.951,
+    "agent": "approval",
+    "step": "issue_approval",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "plan_id": "req-1c7c7fff-04-accept-sync",
+      "digest": "3bbc26571df24c039cc63a9a89813dc9ee51c9310582737e5f7999b487afe479",
+      "expires_at": 1798318538.950345
+    }
+  },
+  {
+    "n": 14,
+    "ts": 1798317638.952,
+    "agent": "execution",
+    "step": "apply_saved_plan",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "plan_id": "req-1c7c7fff-04-accept-sync",
+      "digest": "3bbc26571df24c039cc63a9a89813dc9ee51c9310582737e5f7999b487afe479",
+      "allow_destroy": false
+    },
+    "policy_decision": null,
+    "output": null
+  },
+  {
+    "n": 15,
+    "ts": 1798317638.957,
+    "agent": "execution",
+    "step": "apply_result",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "status": "applied",
+      "applied_changes": 1,
+      "new_serial": 2,
+      "mode": "refresh_only",
+      "verification": {
+        "plan_empty": true,
+        "remaining_changes": [],
+        "explanation": "repeat plan has no changes"
+      }
+    }
+  },
+  {
+    "n": 16,
+    "ts": 1798317638.962,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-05-drift-refresh",
+      "summary": {}
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": true
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "8bab0fb519c0c7f9c07626ba789f3532031a7a3d8df31e2d69dc29058fed706e"
+    }
+  },
+  {
+    "n": 17,
+    "ts": 1798317638.967,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-06-drift-restore",
+      "summary": {
+        "update": 1
+      }
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": false
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "4c7eecb9cf89283edb94795967d54ae878cf9e3e0ca619365bfce1334f597732"
+    }
+  },
+  {
+    "n": 18,
+    "ts": 1798317638.969,
+    "agent": "drift",
+    "step": "interpret_plans",
+    "input": {
+      "intent": "unknown",
+      "refresh_plan": "req-1c7c7fff-05-drift-refresh",
+      "normal_plan": "req-1c7c7fff-06-drift-restore"
+    },
+    "evidence": [
+      {
+        "id": "RB-DRIFT-03",
+        "score": 0.4129
+      },
+      {
+        "id": "RB-DRIFT-01",
+        "score": 0.3538
+      }
+    ],
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "recommendation": "restore_apply_plan",
+      "rationale": "Restore declared configuration: review and apply the saved normal plan (update-in-place only)."
+    }
+  },
+  {
+    "n": 19,
+    "ts": 1798317638.97,
+    "agent": "approval",
+    "step": "issue_approval",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "plan_id": "req-1c7c7fff-06-drift-restore",
+      "digest": "4c7eecb9cf89283edb94795967d54ae878cf9e3e0ca619365bfce1334f597732",
+      "expires_at": 1798318538.9691331
+    }
+  },
+  {
+    "n": 20,
+    "ts": 1798317638.971,
+    "agent": "execution",
+    "step": "apply_saved_plan",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "plan_id": "req-1c7c7fff-06-drift-restore",
+      "digest": "4c7eecb9cf89283edb94795967d54ae878cf9e3e0ca619365bfce1334f597732",
+      "allow_destroy": false
+    },
+    "policy_decision": null,
+    "output": null
+  },
+  {
+    "n": 21,
+    "ts": 1798317638.976,
+    "agent": "execution",
+    "step": "apply_result",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "status": "applied",
+      "applied_changes": 1,
+      "new_serial": 3,
+      "mode": "normal",
+      "verification": {
+        "plan_empty": true,
+        "remaining_changes": [],
+        "explanation": "repeat plan has no changes"
+      }
+    }
+  },
+  {
+    "n": 22,
+    "ts": 1798317638.982,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-07-drift-refresh",
+      "summary": {}
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": true
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "d251d17ed7743f122d5014fa39576315d73d9c921ffff66b68bce263776aea4e"
+    }
+  },
+  {
+    "n": 23,
+    "ts": 1798317638.986,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-08-drift-restore",
+      "summary": {
+        "update": 1
+      }
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": false
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670"
+    }
+  },
+  {
+    "n": 24,
+    "ts": 1798317638.988,
+    "agent": "drift",
+    "step": "interpret_plans",
+    "input": {
+      "intent": "unknown",
+      "refresh_plan": "req-1c7c7fff-07-drift-refresh",
+      "normal_plan": "req-1c7c7fff-08-drift-restore"
+    },
+    "evidence": [
+      {
+        "id": "RB-DRIFT-03",
+        "score": 0.4129
+      },
+      {
+        "id": "RB-DRIFT-01",
+        "score": 0.3538
+      }
+    ],
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "recommendation": "restore_apply_plan",
+      "rationale": "Restore declared configuration: review and apply the saved normal plan (update-in-place only)."
+    }
+  },
+  {
+    "n": 25,
+    "ts": 1798317638.989,
+    "agent": "approval",
+    "step": "issue_approval",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "plan_id": "req-1c7c7fff-08-drift-restore",
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "expires_at": 1798318538.988169
+    }
+  },
+  {
+    "n": 26,
+    "ts": 1798317638.99,
+    "agent": "execution",
+    "step": "apply_saved_plan",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "plan_id": "req-1c7c7fff-08-drift-restore",
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "allow_destroy": false
+    },
+    "policy_decision": null,
+    "output": null
+  },
+  {
+    "n": 27,
+    "ts": 1798317638.994,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-09-replan",
+      "summary": {
+        "update": 1
+      }
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": false
+    },
+    "policy_decision": {
+      "decision": "allow",
+      "violations": []
+    },
+    "output": {
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670"
+    }
+  },
+  {
+    "n": 28,
+    "ts": 1798317638.995,
+    "agent": "execution",
+    "step": "apply_result",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "status": "blocked",
+      "code": "digest_mismatch",
+      "message": "digest_mismatch: plan file changed after approval; re-plan and re-review",
+      "action_required": "re-plan and obtain a new approval",
+      "new_plan": {
+        "plan_id": "req-1c7c7fff-09-replan",
+        "summary": {
+          "update": 1
+        },
+        "decision": "allow"
+      }
+    }
+  },
+  {
+    "n": 29,
+    "ts": 1798317638.997,
+    "agent": "approval",
+    "step": "issue_approval",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "plan_id": "req-1c7c7fff-09-replan",
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "expires_at": 1798318538.9957602
+    }
+  },
+  {
+    "n": 30,
+    "ts": 1798317638.997,
+    "agent": "execution",
+    "step": "apply_saved_plan",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "plan_id": "req-1c7c7fff-09-replan",
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "allow_destroy": false
+    },
+    "policy_decision": null,
+    "output": null
+  },
+  {
+    "n": 31,
+    "ts": 1798317639.004,
+    "agent": "execution",
+    "step": "apply_result",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "status": "applied",
+      "applied_changes": 1,
+      "new_serial": 4,
+      "mode": "normal",
+      "verification": {
+        "plan_empty": true,
+        "remaining_changes": [],
+        "explanation": "repeat plan has no changes"
+      }
+    }
+  },
+  {
+    "n": 32,
+    "ts": 1798317639.004,
+    "agent": "architecture",
+    "step": "select_modules",
+    "input": {
+      "needs": [
+        "network"
+      ],
+      "environment": "sandbox",
+      "budget": 20.0
+    },
+    "evidence": [
+      {
+        "module": "network-vpc-basic",
+        "rag_score": 0.6308
+      }
+    ],
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "selected": [
+        "network-vpc-basic"
+      ],
+      "rejected": [
+        {
+          "module_id": "network-nat-gateway",
+          "need": "network",
+          "reason": "not allowed in environment 'sandbox'"
+        }
+      ],
+      "est_cost": 0.0
+    }
+  },
+  {
+    "n": 33,
+    "ts": 1798317639.014,
+    "agent": "iac",
+    "step": "generate_and_validate",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "tool": "terraform init/fmt/validate",
+      "workdir": "req-1c7c7fff"
+    },
+    "policy_decision": null,
+    "output": {
+      "files": [
+        "main.tf",
+        "modules/network/main.tf",
+        "modules/network/outputs.tf",
+        "modules/network/variables.tf",
+        "modules/storage/main.tf",
+        "modules/storage/outputs.tf",
+        "modules/storage/variables.tf",
+        "variables.tf",
+        "versions.tf",
+        "terraform.tfvars.json"
+      ],
+      "validation_ok": true
+    }
+  },
+  {
+    "n": 34,
+    "ts": 1798317639.018,
+    "agent": "policy",
+    "step": "evaluate_plan",
+    "input": {
+      "plan_id": "req-1c7c7fff-10-change",
+      "summary": {
+        "delete": 4
+      }
+    },
+    "evidence": null,
+    "tool_call": {
+      "tool": "plan",
+      "refresh_only": false
+    },
+    "policy_decision": {
+      "decision": "deny",
+      "violations": [
+        {
+          "rule": "P003",
+          "message": "module.storage.aws_s3_bucket.this would be deleted",
+          "address": "module.storage.aws_s3_bucket.this"
+        },
+        {
+          "rule": "P003",
+          "message": "module.storage.aws_s3_bucket_public_access_block.this would be deleted",
+          "address": "module.storage.aws_s3_bucket_public_access_block.this"
+        },
+        {
+          "rule": "P003",
+          "message": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this would be deleted",
+          "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this"
+        },
+        {
+          "rule": "P003",
+          "message": "module.storage.aws_s3_bucket_versioning.this would be deleted",
+          "address": "module.storage.aws_s3_bucket_versioning.this"
+        }
+      ]
+    },
+    "output": {
+      "digest": "55e13845bca8ae19b8e5ba6127bb52bcc319de96a541dbb87c75443892763b6b"
+    }
+  },
+  {
+    "n": 35,
+    "ts": 1798317639.019,
+    "agent": "architecture",
+    "step": "select_modules",
+    "input": {
+      "needs": [
+        "network",
+        "storage"
+      ],
+      "environment": "sandbox",
+      "budget": 20.0
+    },
+    "evidence": [
+      {
+        "module": "network-vpc-basic",
+        "rag_score": 0.6308
+      },
+      {
+        "module": "storage-s3-secure",
+        "rag_score": 0.6896
+      }
+    ],
+    "tool_call": null,
+    "policy_decision": null,
+    "output": {
+      "selected": [
+        "network-vpc-basic",
+        "storage-s3-secure"
+      ],
+      "rejected": [
+        {
+          "module_id": "network-nat-gateway",
+          "need": "network",
+          "reason": "not allowed in environment 'sandbox'"
+        },
+        {
+          "module_id": "storage-s3-public-website",
+          "need": "storage",
+          "reason": "module is not approved"
+        }
+      ],
+      "est_cost": 0.46
+    }
+  },
+  {
+    "n": 36,
+    "ts": 1798317639.03,
+    "agent": "iac",
+    "step": "generate_and_validate",
+    "input": null,
+    "evidence": null,
+    "tool_call": {
+      "tool": "terraform init/fmt/validate",
+      "workdir": "req-1c7c7fff"
+    },
+    "policy_decision": null,
+    "output": {
+      "files": [
+        "main.tf",
+        "modules/network/main.tf",
+        "modules/network/outputs.tf",
+        "modules/network/variables.tf",
+        "modules/storage/main.tf",
+        "modules/storage/outputs.tf",
+        "modules/storage/variables.tf",
+        "variables.tf",
+        "versions.tf",
+        "terraform.tfvars.json"
+      ],
+      "validation_ok": true
+    }
+  },
+  {
+    "n": 37,
+    "ts": 1798317639.031,
+    "agent": "approval",
+    "step": "issue_approval",
+    "input": null,
+    "evidence": null,
+    "tool_call": null,
+    "policy_decision": {
+      "decision": "refused",
+      "code": "policy_denied"
+    },
+    "output": null
+  }
+]

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SP-06 · Drift Guardian</title>
+<style>
+:root{--bg:#070914;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--txt:#e9ecff;--mut:#98a0c8;
+--a:#7c5cff;--b:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--r:18px}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(110px);opacity:.45}
+body:before{width:520px;height:520px;background:var(--a);top:-160px;left:-120px;animation:fl 18s ease-in-out infinite alternate}
+body:after{width:560px;height:560px;background:var(--b);bottom:-220px;right:-140px;opacity:.28;animation:fl 22s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translate(90px,60px) scale(1.15)}}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 22px 60px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px;box-shadow:0 8px 30px rgba(124,92,255,.5)}
+h1{font-size:24px;margin:0;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#b9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:12px}
+.sp{flex:1}
+.pill{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:12px;color:var(--mut)}
+.pill b{color:var(--txt);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 10px var(--ok)}
+.steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.step{flex:1;min-width:120px;padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--mut);position:relative;transition:.3s}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);margin-right:8px;font-size:12px}
+.step.done{color:var(--txt);border-color:rgba(52,211,153,.5);background:linear-gradient(135deg,rgba(52,211,153,.14),rgba(52,211,153,.03))}
+.step.done i{background:var(--ok);color:#052;font-weight:700}
+.step.bad{color:var(--txt);border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.1)}
+.step.bad i{background:var(--bad);color:#300}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.card h2{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+label{display:block;font-size:11px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--txt);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+select option{background:#14172b}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font:600 13px inherit;color:#fff;background:linear-gradient(135deg,var(--a),#5b8cff);box-shadow:0 6px 20px rgba(124,92,255,.35);transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:active{transform:none}
+button:disabled{opacity:.4;pointer-events:none}
+button.ghost{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid var(--line);font-weight:500}
+button.ok{background:linear-gradient(135deg,#10b981,#34d399);color:#032}
+button.bad{background:linear-gradient(135deg,#e11d48,#fb7185)}
+button.warn{background:linear-gradient(135deg,#d97706,#fbbf24);color:#321}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut);cursor:pointer;font-weight:500}
+.tab.on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rc{border-radius:15px;padding:13px;border:1px solid var(--line);background:rgba(0,0,0,.22);position:relative;overflow:hidden;transition:.3s}
+.rc.drift{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn),0 0 28px rgba(251,191,36,.28);animation:pu 2s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 1px var(--warn),0 0 8px rgba(251,191,36,.1)}}
+.rc .t{font-weight:600;word-break:break-all}.rc .id{color:var(--mut);font-size:11px;margin-bottom:8px;font-family:ui-monospace,Menlo,monospace}
+.tag{display:inline-block;margin:2px 3px 2px 0;padding:2px 8px;border-radius:7px;background:rgba(124,92,255,.18);font-size:11px;font-family:ui-monospace,Menlo,monospace}
+.tag.x{background:rgba(251,191,36,.2);color:var(--warn)}
+.badge{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.b-create{background:rgba(52,211,153,.18);color:var(--ok)}.b-update{background:rgba(251,191,36,.18);color:var(--warn)}
+.b-delete,.b-delete\+create{background:rgba(251,113,133,.2);color:var(--bad)}
+.b-allow{background:rgba(52,211,153,.2);color:var(--ok)}.b-deny{background:rgba(251,113,133,.22);color:var(--bad)}
+.plan{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:rgba(0,0,0,.2)}
+.plan.cur{border-color:var(--a);box-shadow:0 0 20px rgba(124,92,255,.25)}
+.plan .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--mut);word-break:break-all}
+.chg{font-family:ui-monospace,Menlo,monospace;font-size:12px;margin:3px 0}
+.viol{color:var(--bad);font-size:12px;margin:2px 0}
+.empty{color:var(--mut);padding:18px;text-align:center}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.ev{position:relative;margin-bottom:12px}.ev:before{content:"";position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+.ev.bad:before{background:var(--bad);box-shadow:0 0 10px var(--bad)}.ev.good:before{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.ev b{font-size:13px}.ev .mono{font-size:10.5px}
+.rec{border-radius:14px;padding:14px;background:linear-gradient(135deg,rgba(34,211,238,.13),rgba(124,92,255,.13));border:1px solid rgba(124,92,255,.4);margin-top:12px}
+.chk{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:12.5px}.chk span{width:18px;text-align:center}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.toast{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:9}
+.toast div{padding:12px 16px;border-radius:13px;background:#171a30;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:360px;animation:in .3s}
+.toast .e{border-color:var(--bad)}.toast .s{border-color:var(--ok)}
+@keyframes in{from{transform:translateY(14px);opacity:0}}
+.cost{font-size:30px;font-weight:700;background:linear-gradient(90deg,var(--ok),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">🛡️</div>
+  <div><h1>Drift Guardian</h1><div class="sub">SP-06 · AI-powered provisioning &amp; drift management · sandbox only</div></div>
+  <div class="sp"></div>
+  <span class="pill"><span class="dot"></span><b id="bk">sim</b> backend</span>
+  <span class="pill">account <b id="acct">–</b></span>
+  <span class="pill">run <b id="runlbl">none</b></span>
+</header>
+
+<div class="steps" id="steps"></div>
+
+<div class="grid">
+<div class="col">
+  <div class="card"><h2>① Request</h2>
+    <label>Owner</label><input id="owner" value="akash">
+    <div class="row"><div><label>Region</label><select id="region"><option>us-east-1</option><option>eu-west-1</option><option>ap-south-1</option></select></div>
+    <div><label>Environment</label><select id="env"><option>sandbox</option><option>dev</option><option>prod</option></select></div></div>
+    <div class="row"><div><label>Budget $/mo</label><input id="budget" type="number" value="20" min="0.1" step="0.5"></div>
+    <div><label>VPC CIDR</label><input id="cidr" value="10.20.0.0/24"></div></div>
+    <div class="btns"><button onclick="submitReq()">Generate &amp; plan</button><button class="ghost" onclick="resetRun()">Reset run</button></div>
+  </div>
+
+  <div class="card"><h2>② Operator console <span class="pill" style="margin-left:auto">drift lab</span></h2>
+    <div class="sub" style="margin-bottom:6px">Change things by hand, outside Terraform.</div>
+    <label>Resource</label><select id="addr"></select>
+    <div class="row"><div><label>Tag key</label><input id="tk" value="CostCenter"></div><div><label>Tag value</label><input id="tv" value="cc-1234"></div></div>
+    <div class="btns">
+      <button class="warn" onclick="tagIt()">Set tag</button>
+      <button class="ghost" onclick="preset('CostCenter','cc-1234')">+CostCenter</button>
+      <button class="ghost" onclick="preset('Owner','someone-else')">Owner→other</button>
+    </div>
+    <div class="btns">
+      <button class="ghost" onclick="openPublic()">Open S3 public access</button>
+      <button class="ghost" onclick="delRes()">Delete resource</button>
+    </div>
+  </div>
+
+  <div class="card"><h2>Estimated cost</h2><div class="cost" id="cost">$0.00</div><div class="sub" id="costnote">per month · list-price assumptions</div><div id="costlines" style="margin-top:8px"></div></div>
+  <div class="card"><h2>Independent validation</h2><div id="valid" class="empty">Run a request first</div></div>
+</div>
+
+<div class="col">
+  <div class="tabs" id="tabs">
+    <div class="tab on" data-t="main">Resources &amp; plans</div><div class="tab" data-t="drift">Drift</div>
+    <div class="tab" data-t="audit">Audit trail</div><div class="tab" data-t="hist">Drift history</div><div class="tab" data-t="cat">Module catalog</div>
+  </div>
+
+  <div id="p-main" class="col">
+    <div class="card"><h2>Live resources <span class="pill" style="margin-left:auto">serial <b id="serial">0</b></span></h2><div class="res" id="res"><div class="empty" style="grid-column:1/-1">Nothing provisioned yet</div></div></div>
+    <div class="card"><h2>Plans</h2><div id="plans"><div class="empty">No plans yet</div></div>
+      <div class="btns" id="planbtns">
+        <button class="ok" id="bApprove" onclick="approve()">Approve latest</button>
+        <button id="bApply" onclick="applyIt()">Apply approved plan</button>
+        <button class="ghost" onclick="tamper()">Tamper with plan file</button>
+        <button class="ghost" onclick="delReq()">Request storage removal</button>
+        <button class="bad" onclick="cleanup()">Cleanup (needs token)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-drift" class="col hide">
+    <div class="card"><h2>Drift agent</h2>
+      <div class="row"><div><label>Declared intent of the change</label>
+        <select id="intent"><option value="unknown">unknown</option><option value="intentional">intentional (operator confirms)</option><option value="unauthorized">unauthorized</option></select></div>
+      <div style="flex:0 0 auto;align-self:end"><button onclick="detect()">Detect drift (refresh-only)</button></div></div>
+      <div id="driftout" class="empty">No drift report yet</div>
+    </div>
+  </div>
+
+  <div id="p-audit" class="col hide"><div class="card"><h2>Approval &amp; execution audit <span class="pill" style="margin-left:auto" id="chain"></span></h2><div class="tl" id="tl"></div></div></div>
+  <div id="p-hist" class="col hide"><div class="card"><h2>Drift history</h2><div id="hist" class="empty">No drift detected yet</div></div></div>
+  <div id="p-cat" class="col hide"><div class="card"><h2>Approved-module catalog &amp; runbooks (RAG corpus)</h2>
+    <input id="q" placeholder="Search: encrypted bucket, nat gateway, restore drift…" oninput="search()"><div class="cat" id="cat" style="margin-top:12px"></div></div></div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let RUN=null,OV=null,RES=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg,kind="s"){const d=document.createElement("div");d.className=kind;d.textContent=msg;$("toast").appendChild(d);setTimeout(()=>d.remove(),4800)}
+async function api(m,p,b){
+  const r=await fetch(p,{method:m,headers:{"content-type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const d=j&&j.detail;toast(typeof d==="string"?d:JSON.stringify(d||"request failed"),"e");throw new Error("http "+r.status)}
+  return j;
+}
+const act=a=>(a||[]).join("+");
+const bcls=a=>"badge b-"+act(a);
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  ["main","drift","audit","hist","cat"].forEach(k=>$("p-"+k).classList.toggle("hide",k!==t.dataset.t));
+  if(t.dataset.t==="cat")search();
+});
+
+async function init(){
+  const h=await api("GET","/health");$("bk").textContent=h.backend;$("acct").textContent=h.account;
+  const runs=await api("GET","/runs");
+  if(runs.length){RUN=runs[runs.length-1].run_id;await refresh()}else render();
+}
+function formReq(){return{owner:$("owner").value.trim(),region:$("region").value,environment:$("env").value,
+  budget_usd_month:parseFloat($("budget").value),vpc_cidr:$("cidr").value.trim()}}
+
+async function submitReq(){
+  try{const r=await api("POST","/requests",formReq());RUN=r.run_id;await refresh();
+    const d=r.plan.policy.decision;toast(d==="allow"?"Plan ready · policy allowed":"Plan denied by policy",d==="allow"?"s":"e")}catch(e){}
+}
+async function refresh(){
+  if(!RUN)return render();
+  try{
+    [OV,RES]=await Promise.all([api("GET","/runs/"+RUN),api("GET","/runs/"+RUN+"/resources")]);
+    const [aud,val]=await Promise.all([api("GET","/runs/"+RUN+"/audit"),api("GET","/runs/"+RUN+"/validate")]);
+    render(aud,val);
+  }catch(e){RUN=null;OV=RES=null;render()}
+}
+function latest(){return OV&&OV.plans.find(p=>p.plan_id===OV.latest_plan_id)}
+
+function render(aud,val){
+  $("runlbl").textContent=RUN||"none";
+  renderSteps(val);renderRes();renderPlans();renderCost();renderValid(val);renderAudit(aud);renderHist();renderDrift();
+  const L=latest();
+  $("bApprove").disabled=!L||L.approved||L.decision==="deny";
+  $("bApply").disabled=!L||!L.approved;
+  ["planbtns"].forEach(()=>{});
+}
+function renderSteps(val){
+  const L=latest(),rs=(RES&&RES.resources)||[];
+  const drift=rs.some(r=>r.drifted),ok=val&&val.every(v=>v.passed);
+  const S=[["Request",!!RUN],["Plan",!!L],["Policy",L?(L.decision==="allow"?true:"bad"):false],
+           ["Approve",!!(L&&L.approved)],["Apply",rs.length>0&&!drift],["Verify",!!ok]];
+  $("steps").innerHTML=S.map(([n,s],i)=>`<div class="step ${s===true?"done":s==="bad"?"bad":""}"><i>${s===true?"✓":s==="bad"?"✕":i+1}</i>${n}</div>`).join("");
+}
+function renderRes(){
+  const rs=(RES&&RES.resources)||[];$("serial").textContent=RES?RES.serial:0;
+  const sel=$("addr"),cur=sel.value;sel.innerHTML=rs.filter(r=>!r.missing).map(r=>`<option>${esc(r.address)}</option>`).join("");if(cur)sel.value=cur;
+  if(!rs.length){$("res").innerHTML='<div class="empty" style="grid-column:1/-1">Nothing provisioned yet. Generate a plan, approve it, then apply.</div>';return}
+  $("res").innerHTML=rs.map(r=>{
+    const tags=(r.attrs.tags||{}),other=Object.entries(r.attrs).filter(([k])=>k!=="tags");
+    return `<div class="rc ${r.drifted?"drift":""}"><div class="t">${esc(r.address.split(".").slice(-2).join("."))} ${r.drifted?'<span class="badge b-update">DRIFT</span>':""}${r.missing?'<span class="badge b-delete">MISSING</span>':""}</div>
+    <div class="id">${esc(r.type)} · ${esc(r.id)}</div>
+    ${Object.entries(tags).map(([k,v])=>`<span class="tag ${["CostCenter"].includes(k)?"x":""}">${esc(k)}=${esc(v)}</span>`).join("")}
+    ${other.map(([k,v])=>`<div class="mono">${esc(k)}: ${esc(v)}</div>`).join("")}</div>`}).join("");
+}
+function renderPlans(){
+  if(!OV||!OV.plans.length){$("plans").innerHTML='<div class="empty">No plans yet</div>';return}
+  $("plans").innerHTML=[...OV.plans].reverse().slice(0,8).map(p=>`<div class="plan ${p.plan_id===OV.latest_plan_id?"cur":""}">
+    <div class="h"><b>${esc(p.kind)}</b><span class="badge b-${esc(p.decision)}">${p.decision.toUpperCase()}</span>
+    ${p.mode==="refresh_only"?'<span class="pill">refresh-only</span>':""}${p.approved?'<span class="badge b-allow">APPROVED</span>':""}
+    <span class="mono" style="margin-left:auto">${esc(p.plan_id)}</span></div>
+    ${p.changes.length?p.changes.map(c=>`<div class="chg"><span class="${bcls(c.actions)}">${esc(act(c.actions))}</span> ${esc(c.address)}</div>`).join(""):'<div class="mono">no resource changes</div>'}
+    ${p.violations.map(v=>`<div class="viol">✕ ${esc(v.rule)} ${esc(v.message)}</div>`).join("")}
+    <div class="mono">sha256 ${esc(p.digest.slice(0,32))}…</div></div>`).join("");
+}
+function renderCost(){
+  const L=latest();if(!L){$("cost").textContent="$0.00";$("costlines").innerHTML="";return}
+  $("cost").textContent="$"+L.cost.monthly_usd.toFixed(2);
+  $("costlines").innerHTML=L.cost.lines.map(l=>`<div class="chk"><span>•</span><div>${esc(l.module)} <b>$${l.usd.toFixed(2)}</b><div class="mono">${esc(l.assumption)}</div></div></div>`).join("");
+}
+function renderValid(val){
+  if(!val){$("valid").innerHTML='<div class="empty">Run a request first</div>';return}
+  $("valid").innerHTML=val.map(v=>`<div class="chk"><span style="color:${v.passed?"var(--ok)":"var(--bad)"}">${v.passed?"✓":"✕"}</span>${esc(v.check)}</div>`).join("");
+}
+function renderAudit(aud){
+  if(!aud){$("tl").innerHTML='<div class="empty">No events yet</div>';return}
+  $("chain").textContent=aud.length+" events · hash-chained";
+  $("tl").innerHTML=[...aud].reverse().map(e=>{
+    const bad=/blocked|denied|rejected|refused|required/.test(e.event),good=/completed|issued|applied/.test(e.event);
+    const d=e.data||{};const brief=d.code||d.decision||d.kind||d.recommendation||"";
+    return `<div class="ev ${bad?"bad":good?"good":""}"><b>${esc(e.event)}</b> ${brief?`<span class="pill">${esc(brief)}</span>`:""}<div class="mono">${esc(e.ts)} · ${esc(e.hash.slice(0,16))}…</div></div>`}).join("");
+}
+function renderHist(){
+  const h=(OV&&OV.drift_history)||[];
+  if(!h.length){$("hist").innerHTML='<div class="empty">No drift detected yet</div>';return}
+  $("hist").innerHTML=[...h].reverse().map(x=>{
+    const c=x.classification,col=c==="intentional"?"b-allow":c==="unauthorized"?"b-deny":"b-update";
+    return `<div class="plan"><div class="h"><span class="badge ${col}">${esc(c.toUpperCase())}</span><b>${esc(x.address)}</b><span class="pill" style="margin-left:auto">${esc(x.resolution)}</span></div>
+    <div class="mono">${esc(JSON.stringify(Object.fromEntries(Object.entries(x.changes).filter(([k,v])=>v&&(typeof v!=="object"||Object.keys(v).length||v.length)))))}</div>
+    <div class="sub">${esc(x.reason)}</div></div>`}).join("");
+}
+function renderDrift(){
+  const r=OV&&OV.drift;if(!r){return}
+  if(!r.drift_detected){$("driftout").innerHTML='<div class="rec">✅ No drift. State matches the real resources.</div>';return}
+  const items=r.items.map(i=>`<div class="plan"><div class="h"><b>${esc(i.address)}</b><span class="badge ${i.decision==="accept"?"b-allow":"b-update"}">${esc(i.decision)}</span>${i.security_relevant?'<span class="badge b-deny">SECURITY</span>':""}</div>
+    <div class="mono">${esc(JSON.stringify({added:i.tag_added,changed:i.tag_changed,removed:i.tag_removed,attrs:i.attr_changed,deleted:i.deleted}))}</div><div class="sub">${esc(i.reason)}</div></div>`).join("");
+  const acc=r.recommendation==="accept_update_code",res=r.recommendation==="restore_apply_plan";
+  $("driftout").innerHTML=items+`<div class="rec"><b>Recommendation: ${esc(r.recommendation.replace(/_/g," "))}</b><div class="sub" style="margin:4px 0 0">${esc(r.rationale)}</div>
+    <div class="mono">runbooks: ${esc((r.citations||[]).join(", "))}</div>
+    <div class="btns">${acc?'<button class="ok" onclick="accept()">Accept: update code &amp; sync state</button>':""}${res?'<button class="ok" onclick="restore()">Restore: approve &amp; apply plan</button>':""}</div></div>`;
+}
+
+async function approve(){try{const r=await api("POST",`/runs/${RUN}/approve`,{approver:"arb-reviewer"});
+  toast(r.status==="approved"?"Approved · bound to digest, account, workspace, expiry":"Refused: "+r.message,r.status==="approved"?"s":"e");await refresh()}catch(e){}}
+async function applyIt(){try{const r=await api("POST",`/runs/${RUN}/apply`,{});
+  if(r.status==="applied")toast(r.verification.plan_empty?"Applied · repeat plan is empty ✓":"Applied · remaining changes need review","s");
+  else toast(`Blocked: ${r.code}. A new plan was created for re-review.`,"e");await refresh()}catch(e){}}
+async function tamper(){const L=latest();if(!L)return;try{await api("POST",`/runs/${RUN}/sandbox/tamper-plan`,{plan_id:L.plan_id});toast("Plan file edited after approval. Try Apply.","e");await refresh()}catch(e){}}
+async function delReq(){try{const r=await api("POST",`/runs/${RUN}/change`,{...formReq(),want_storage:false});
+  toast(r.policy.decision==="deny"?"Policy denied the delete (P003). Resources untouched.":"Change planned","e");await refresh()}catch(e){}}
+async function cleanup(){const t=prompt("Cleanup authorization token (set SP06_CLEANUP_TOKEN on the server)");if(t===null)return;
+  try{const r=await api("POST",`/runs/${RUN}/cleanup`,{token:t});toast(r.status==="cleaned"?"Destroyed "+r.destroyed.length+" resources":"Denied: "+r.message,r.status==="cleaned"?"s":"e");await refresh()}catch(e){}}
+async function resetRun(){if(!RUN)return;try{await api("DELETE","/runs/"+RUN);RUN=null;OV=RES=null;render();toast("Run reset")}catch(e){}}
+
+async function tagIt(){try{await api("POST",`/runs/${RUN}/sandbox/console-tag`,{address:$("addr").value,key:$("tk").value,value:$("tv").value});toast("Console change made (outside Terraform)","e");await refresh()}catch(e){}}
+function preset(k,v){$("tk").value=k;$("tv").value=v}
+async function openPublic(){try{await api("POST",`/runs/${RUN}/sandbox/console-attr`,{address:"module.storage.aws_s3_bucket_public_access_block.this",attr:"block_public_acls",value:false});toast("S3 public ACL block disabled by hand","e");await refresh()}catch(e){}}
+async function delRes(){if(!$("addr").value)return;try{await api("POST",`/runs/${RUN}/sandbox/console-delete`,{address:$("addr").value});toast("Resource deleted by hand","e");await refresh()}catch(e){}}
+
+async function detect(){try{const r=await api("POST",`/runs/${RUN}/drift/detect`,{intent:$("intent").value});
+  toast(r.report.drift_detected?"Drift found · "+r.report.recommendation.replace(/_/g," "):"No drift","s");await refresh();
+  document.querySelector('[data-t="drift"]').click()}catch(e){}}
+async function accept(){try{const r=await api("POST",`/runs/${RUN}/drift/accept`);
+  toast(r.status==="applied"?"Code updated, state synced. Repeat plan empty: "+r.verification.plan_empty:(r.message||"refused"),r.status==="applied"?"s":"e");await refresh()}catch(e){}}
+async function restore(){const L=latest();try{const a=await api("POST",`/runs/${RUN}/approve`,{plan_id:L.plan_id});
+  if(a.status!=="approved"){toast("Refused: "+a.message,"e");return}
+  const r=await api("POST",`/runs/${RUN}/apply`,{plan_id:L.plan_id});
+  toast(r.status==="applied"?"Restored · repeat plan empty: "+r.verification.plan_empty:"Blocked: "+r.code,r.status==="applied"?"s":"e");await refresh()}catch(e){}}
+
+let CAT=null;
+async function search(){
+  const q=$("q").value.trim();
+  const docs=q?(await api("GET","/catalog/search?q="+encodeURIComponent(q))).map(x=>({...x.doc,score:x.score})):(CAT||(CAT=await api("GET","/catalog")));
+  $("cat").innerHTML=docs.map(d=>`<div class="plan"><div class="h"><b>${esc(d.title)}</b><span class="pill">${esc(d.kind)}</span>${d.score!==undefined?`<span class="pill">score ${d.score}</span>`:""}</div>
+    <div class="sub">${esc(d.text)}</div>
+    ${d.kind==="module"?`<div class="h" style="margin-top:8px"><span class="badge ${d.approved?"b-allow":"b-deny"}">${d.approved?"APPROVED":"NOT APPROVED"}</span><span class="pill">$${d.monthly_cost_usd.toFixed(2)}/mo</span><span class="pill">${esc(d.allowed_environments.join(", "))}</span></div>`:`<div class="mono">${esc(d.id)}</div>`}</div>`).join("");
+}
+init();
+</script>
+</body>
+</html>

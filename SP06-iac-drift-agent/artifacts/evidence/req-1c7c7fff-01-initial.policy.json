@@ -1,0 +1,36 @@
+{
+  "decision": "allow",
+  "violations": [],
+  "rules_checked": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010"
+  ],
+  "est_monthly_cost_usd": 0.46,
+  "external_checks": {
+    "opa": {
+      "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+      "rule": "P003"
+    },
+    "checkov": {
+      "status": "not installed (S3/network checks covered by P006-P008)",
+      "rule": "P007"
+    }
+  },
+  "approval_bounds": {
+    "allowed_actions": [
+      "create"
+    ],
+    "max_changes": 6,
+    "account": "111122223333",
+    "workspace": "lab",
+    "ttl_seconds": 900
+  }
+}

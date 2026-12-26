@@ -1,0 +1,211 @@
+{
+  "plans": {
+    "req-1c7c7fff-01-initial": {
+      "plan_id": "req-1c7c7fff-01-initial",
+      "kind": "initial",
+      "mode": "normal",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/runs/req-1c7c7fff/plans/req-1c7c7fff-01-initial.tfplan.json",
+      "digest": "213d27f7819cf3cc237e212c229806da003779a72dd30bb17a50d2de8d185ecf",
+      "summary": {
+        "create": 6
+      },
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [
+            "create"
+          ],
+          "max_changes": 6,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": [
+        {
+          "address": "module.network.aws_subnet.private",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.network.aws_vpc.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_public_access_block.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_versioning.this",
+          "actions": [
+            "create"
+          ]
+        }
+      ]
+    }
+  },
+  "approvals": {
+    "req-1c7c7fff-01-initial": {
+      "plan_id": "req-1c7c7fff-01-initial",
+      "plan_digest": "213d27f7819cf3cc237e212c229806da003779a72dd30bb17a50d2de8d185ecf",
+      "account": "111122223333",
+      "workspace": "lab",
+      "approver": "arb-reviewer",
+      "issued_at": 1798317807.067126,
+      "expires_at": 1798318707.067126,
+      "nonce": "75744ffadb85d254",
+      "bounds": {
+        "allowed_actions": [
+          "create"
+        ],
+        "max_changes": 6,
+        "account": "111122223333",
+        "workspace": "lab",
+        "ttl_seconds": 900
+      },
+      "signature": "70a2a0030a09faec4d3b690a962fa016bdb363af36cd46ba29eea8f8d751c095"
+    }
+  },
+  "seq": 1,
+  "spec": {
+    "request_id": "req-1c7c7fff",
+    "request": {
+      "owner": "akash",
+      "region": "us-east-1",
+      "environment": "sandbox",
+      "budget_usd_month": 20.0,
+      "project": "sp06",
+      "want_network": true,
+      "want_storage": true,
+      "vpc_cidr": "10.20.0.0/24"
+    },
+    "name_prefix": "sp06-sandbox-7fff",
+    "required_tags": {
+      "Owner": "akash",
+      "Environment": "sandbox",
+      "Project": "sp06",
+      "ManagedBy": "terraform"
+    },
+    "needs": [
+      "network",
+      "storage"
+    ]
+  },
+  "committed_spec": {
+    "request_id": "req-1c7c7fff",
+    "request": {
+      "owner": "akash",
+      "region": "us-east-1",
+      "environment": "sandbox",
+      "budget_usd_month": 20.0,
+      "project": "sp06",
+      "want_network": true,
+      "want_storage": true,
+      "vpc_cidr": "10.20.0.0/24"
+    },
+    "name_prefix": "sp06-sandbox-7fff",
+    "required_tags": {
+      "Owner": "akash",
+      "Environment": "sandbox",
+      "Project": "sp06",
+      "ManagedBy": "terraform"
+    },
+    "needs": [
+      "network",
+      "storage"
+    ]
+  },
+  "selection": {
+    "selected": [
+      {
+        "need": "network",
+        "module_id": "network-vpc-basic",
+        "source": "network",
+        "score": 0.6308,
+        "monthly_cost_usd": 0.0,
+        "assumptions": "VPC and subnets have no list price; no NAT or data processing charges."
+      },
+      {
+        "need": "storage",
+        "module_id": "storage-s3-secure",
+        "source": "storage",
+        "score": 0.6896,
+        "monthly_cost_usd": 0.46,
+        "assumptions": "20 GB stored at $0.023 per GB-month, requests negligible."
+      }
+    ],
+    "rejected": [
+      {
+        "module_id": "network-nat-gateway",
+        "need": "network",
+        "reason": "not allowed in environment 'sandbox'"
+      },
+      {
+        "module_id": "storage-s3-public-website",
+        "need": "storage",
+        "reason": "module is not approved"
+      }
+    ],
+    "est_monthly_cost_usd": 0.46,
+    "cost_basis": "list-price assumptions per module (see catalog/corpus.json)"
+  },
+  "protected_digest": "2bec1322fe320285c39690549f1ab92a88a39f11e14481e199ef71db1f386f54",
+  "latest_plan_id": "req-1c7c7fff-01-initial"
+}

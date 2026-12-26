@@ -1,0 +1,14 @@
+{
+  "modules": [
+    {
+      "name": "network",
+      "source": "network",
+      "module_id": "network-vpc-basic"
+    },
+    {
+      "name": "storage",
+      "source": "storage",
+      "module_id": "storage-s3-secure"
+    }
+  ]
+}

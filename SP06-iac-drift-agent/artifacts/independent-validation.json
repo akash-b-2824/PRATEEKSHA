@@ -1,0 +1,91 @@
+{
+  "before_cleanup": [
+    {
+      "check": "vpc present iff network requested",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "bucket present iff storage requested",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "required tags on module.network.aws_subnet.private",
+      "passed": true,
+      "detail": "{'Owner': 'akash', 'Environment': 'sandbox', 'ManagedBy': 'terraform'}"
+    },
+    {
+      "check": "required tags on module.network.aws_vpc.this",
+      "passed": true,
+      "detail": "{'Owner': 'akash', 'Environment': 'sandbox', 'ManagedBy': 'terraform'}"
+    },
+    {
+      "check": "required tags on module.storage.aws_s3_bucket.this",
+      "passed": true,
+      "detail": "{'Owner': 'akash', 'Environment': 'sandbox', 'ManagedBy': 'terraform'}"
+    },
+    {
+      "check": "S3 public access fully blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "S3 encryption enabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "state matches real resources",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit chain intact",
+      "passed": true,
+      "detail": "chain intact"
+    },
+    {
+      "check": "no applied plan contained delete/replace",
+      "passed": true,
+      "detail": "4 applies checked"
+    },
+    {
+      "check": "plan files are owner-only (0600)",
+      "passed": true,
+      "detail": "11 files"
+    },
+    {
+      "check": "no secrets in run artifacts",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "after_cleanup": [
+    {
+      "check": "state matches real resources",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "audit chain intact",
+      "passed": true,
+      "detail": "chain intact"
+    },
+    {
+      "check": "no applied plan contained delete/replace",
+      "passed": true,
+      "detail": "4 applies checked"
+    },
+    {
+      "check": "plan files are owner-only (0600)",
+      "passed": true,
+      "detail": "11 files"
+    },
+    {
+      "check": "no secrets in run artifacts",
+      "passed": true,
+      "detail": "[]"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "req-1c7c7fff-01-initial": {
+    "kind": "initial",
+    "decision": "allow",
+    "violations": [],
+    "summary": {
+      "create": 6
+    }
+  },
+  "req-1c7c7fff-02-drift-refresh": {
+    "kind": "drift-refresh",
+    "decision": "allow",
+    "violations": [],
+    "summary": {}
+  },
+  "req-1c7c7fff-03-drift-restore": {
+    "kind": "drift-restore",
+    "decision": "allow",
+    "violations": [],
+    "summary": {
+      "update": 1
+    }
+  },
+  "req-1c7c7fff-04-accept-sync": {
+    "kind": "accept-sync",
+    "decision": "allow",
+    "violations": [],
+    "summary": {}
+  },
+  "req-1c7c7fff-05-drift-refresh": {
+    "kind": "drift-refresh",
+    "decision": "allow",
+    "violations": [],
+    "summary": {}
+  },
+  "req-1c7c7fff-06-drift-restore": {
+    "kind": "drift-restore",
+    "decision": "allow",
+    "violations": [],
+    "summary": {
+      "update": 1
+    }
+  },
+  "req-1c7c7fff-07-drift-refresh": {
+    "kind": "drift-refresh",
+    "decision": "allow",
+    "violations": [],
+    "summary": {}
+  },
+  "req-1c7c7fff-08-drift-restore": {
+    "kind": "drift-restore",
+    "decision": "allow",
+    "violations": [],
+    "summary": {
+      "update": 1
+    }
+  },
+  "req-1c7c7fff-09-replan": {
+    "kind": "replan",
+    "decision": "allow",
+    "violations": [],
+    "summary": {
+      "update": 1
+    }
+  },
+  "req-1c7c7fff-10-change": {
+    "kind": "change",
+    "decision": "deny",
+    "violations": [
+      {
+        "rule": "P003",
+        "message": "module.storage.aws_s3_bucket.this would be deleted",
+        "address": "module.storage.aws_s3_bucket.this"
+      },
+      {
+        "rule": "P003",
+        "message": "module.storage.aws_s3_bucket_public_access_block.this would be deleted",
+        "address": "module.storage.aws_s3_bucket_public_access_block.this"
+      },
+      {
+        "rule": "P003",
+        "message": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this would be deleted",
+        "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this"
+      },
+      {
+        "rule": "P003",
+        "message": "module.storage.aws_s3_bucket_versioning.this would be deleted",
+        "address": "module.storage.aws_s3_bucket_versioning.this"
+      }
+    ],
+    "summary": {
+      "delete": 4
+    }
+  }
+}

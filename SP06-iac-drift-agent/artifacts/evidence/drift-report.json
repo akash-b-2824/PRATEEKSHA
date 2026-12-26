@@ -1,0 +1,40 @@
+{
+  "drift_detected": true,
+  "items": [
+    {
+      "address": "module.network.aws_subnet.private",
+      "type": "aws_subnet",
+      "tag_added": {},
+      "tag_removed": [],
+      "tag_changed": {
+        "Environment": {
+          "from": "sandbox",
+          "to": "prod"
+        }
+      },
+      "attr_changed": {},
+      "deleted": false,
+      "security_relevant": true,
+      "decision": "restore",
+      "reason": "security-relevant change (required tag, attribute or deletion); never accepted as intentional (RB-SEC-01)"
+    }
+  ],
+  "recommendation": "restore_apply_plan",
+  "rationale": "Restore declared configuration: review and apply the saved normal plan (update-in-place only).",
+  "proposed_code_change": null,
+  "citations": [
+    "RB-DRIFT-01",
+    "RB-DRIFT-03",
+    "RB-SEC-01"
+  ],
+  "retrieved": [
+    {
+      "id": "RB-DRIFT-03",
+      "score": 0.4129
+    },
+    {
+      "id": "RB-DRIFT-01",
+      "score": 0.3538
+    }
+  ]
+}

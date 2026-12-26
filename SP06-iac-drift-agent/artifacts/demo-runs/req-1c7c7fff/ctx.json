@@ -1,0 +1,1009 @@
+{
+  "plans": {
+    "req-1c7c7fff-01-initial": {
+      "plan_id": "req-1c7c7fff-01-initial",
+      "kind": "initial",
+      "mode": "normal",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-01-initial.tfplan.json",
+      "digest": "17ca109e7ac2fa56a16b0d00e1b59563bc3b7a6d96ba42c347ad36ae5f054994",
+      "summary": {
+        "create": 6
+      },
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [
+            "create"
+          ],
+          "max_changes": 6,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": [
+        {
+          "address": "module.network.aws_subnet.private",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.network.aws_vpc.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_public_access_block.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this",
+          "actions": [
+            "create"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_versioning.this",
+          "actions": [
+            "create"
+          ]
+        }
+      ]
+    },
+    "req-1c7c7fff-02-drift-refresh": {
+      "plan_id": "req-1c7c7fff-02-drift-refresh",
+      "kind": "drift-refresh",
+      "mode": "refresh_only",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-02-drift-refresh.tfplan.json",
+      "digest": "3bbc26571df24c039cc63a9a89813dc9ee51c9310582737e5f7999b487afe479",
+      "summary": {},
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [],
+          "max_changes": 0,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": []
+    },
+    "req-1c7c7fff-03-drift-restore": {
+      "plan_id": "req-1c7c7fff-03-drift-restore",
+      "kind": "drift-restore",
+      "mode": "normal",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-03-drift-restore.tfplan.json",
+      "digest": "e48aeb8a75b63b58cf148dd1e258c3fa4b97f69bb1754c83285fabf90e9d4af4",
+      "summary": {
+        "update": 1
+      },
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [
+            "update"
+          ],
+          "max_changes": 1,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": [
+        {
+          "address": "module.network.aws_vpc.this",
+          "actions": [
+            "update"
+          ]
+        }
+      ]
+    },
+    "req-1c7c7fff-04-accept-sync": {
+      "plan_id": "req-1c7c7fff-04-accept-sync",
+      "kind": "accept-sync",
+      "mode": "refresh_only",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-04-accept-sync.tfplan.json",
+      "digest": "3bbc26571df24c039cc63a9a89813dc9ee51c9310582737e5f7999b487afe479",
+      "summary": {},
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [],
+          "max_changes": 0,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": []
+    },
+    "req-1c7c7fff-05-drift-refresh": {
+      "plan_id": "req-1c7c7fff-05-drift-refresh",
+      "kind": "drift-refresh",
+      "mode": "refresh_only",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-05-drift-refresh.tfplan.json",
+      "digest": "8bab0fb519c0c7f9c07626ba789f3532031a7a3d8df31e2d69dc29058fed706e",
+      "summary": {},
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [],
+          "max_changes": 0,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": []
+    },
+    "req-1c7c7fff-06-drift-restore": {
+      "plan_id": "req-1c7c7fff-06-drift-restore",
+      "kind": "drift-restore",
+      "mode": "normal",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-06-drift-restore.tfplan.json",
+      "digest": "4c7eecb9cf89283edb94795967d54ae878cf9e3e0ca619365bfce1334f597732",
+      "summary": {
+        "update": 1
+      },
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [
+            "update"
+          ],
+          "max_changes": 1,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": [
+        {
+          "address": "module.storage.aws_s3_bucket.this",
+          "actions": [
+            "update"
+          ]
+        }
+      ]
+    },
+    "req-1c7c7fff-07-drift-refresh": {
+      "plan_id": "req-1c7c7fff-07-drift-refresh",
+      "kind": "drift-refresh",
+      "mode": "refresh_only",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-07-drift-refresh.tfplan.json",
+      "digest": "d251d17ed7743f122d5014fa39576315d73d9c921ffff66b68bce263776aea4e",
+      "summary": {},
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [],
+          "max_changes": 0,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": []
+    },
+    "req-1c7c7fff-08-drift-restore": {
+      "plan_id": "req-1c7c7fff-08-drift-restore",
+      "kind": "drift-restore",
+      "mode": "normal",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-08-drift-restore.tfplan.json",
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "summary": {
+        "update": 1
+      },
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [
+            "update"
+          ],
+          "max_changes": 1,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": [
+        {
+          "address": "module.network.aws_subnet.private",
+          "actions": [
+            "update"
+          ]
+        }
+      ]
+    },
+    "req-1c7c7fff-09-replan": {
+      "plan_id": "req-1c7c7fff-09-replan",
+      "kind": "replan",
+      "mode": "normal",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-09-replan.tfplan.json",
+      "digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "summary": {
+        "update": 1
+      },
+      "policy": {
+        "decision": "allow",
+        "violations": [],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.46,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [
+            "update"
+          ],
+          "max_changes": 1,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.46,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          },
+          {
+            "module": "storage-s3-secure",
+            "usd": 0.46,
+            "assumption": "20 GB stored at $0.023 per GB-month, requests negligible."
+          }
+        ]
+      },
+      "changes": [
+        {
+          "address": "module.network.aws_subnet.private",
+          "actions": [
+            "update"
+          ]
+        }
+      ]
+    },
+    "req-1c7c7fff-10-change": {
+      "plan_id": "req-1c7c7fff-10-change",
+      "kind": "change",
+      "mode": "normal",
+      "path": "/Users/akashbta/Desktop/SP06-iac-drift-agent/artifacts/demo-runs/req-1c7c7fff/plans/req-1c7c7fff-10-change.tfplan.json",
+      "digest": "55e13845bca8ae19b8e5ba6127bb52bcc319de96a541dbb87c75443892763b6b",
+      "summary": {
+        "delete": 4
+      },
+      "policy": {
+        "decision": "deny",
+        "violations": [
+          {
+            "rule": "P003",
+            "message": "module.storage.aws_s3_bucket.this would be deleted",
+            "address": "module.storage.aws_s3_bucket.this"
+          },
+          {
+            "rule": "P003",
+            "message": "module.storage.aws_s3_bucket_public_access_block.this would be deleted",
+            "address": "module.storage.aws_s3_bucket_public_access_block.this"
+          },
+          {
+            "rule": "P003",
+            "message": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this would be deleted",
+            "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this"
+          },
+          {
+            "rule": "P003",
+            "message": "module.storage.aws_s3_bucket_versioning.this would be deleted",
+            "address": "module.storage.aws_s3_bucket_versioning.this"
+          }
+        ],
+        "rules_checked": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P007",
+          "P008",
+          "P009",
+          "P010"
+        ],
+        "est_monthly_cost_usd": 0.0,
+        "external_checks": {
+          "opa": {
+            "status": "not installed (Python rules enforced; Rego in policies/sandbox.rego)",
+            "rule": "P003"
+          },
+          "checkov": {
+            "status": "not installed (S3/network checks covered by P006-P008)",
+            "rule": "P007"
+          }
+        },
+        "approval_bounds": {
+          "allowed_actions": [
+            "delete"
+          ],
+          "max_changes": 4,
+          "account": "111122223333",
+          "workspace": "lab",
+          "ttl_seconds": 900
+        }
+      },
+      "cost": {
+        "monthly_usd": 0.0,
+        "basis": "list-price assumptions per module (see catalog/corpus.json)",
+        "lines": [
+          {
+            "module": "network-vpc-basic",
+            "usd": 0.0,
+            "assumption": "VPC and subnets have no list price; no NAT or data processing charges."
+          }
+        ]
+      },
+      "changes": [
+        {
+          "address": "module.storage.aws_s3_bucket.this",
+          "actions": [
+            "delete"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_public_access_block.this",
+          "actions": [
+            "delete"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.this",
+          "actions": [
+            "delete"
+          ]
+        },
+        {
+          "address": "module.storage.aws_s3_bucket_versioning.this",
+          "actions": [
+            "delete"
+          ]
+        }
+      ]
+    }
+  },
+  "approvals": {
+    "req-1c7c7fff-01-initial": {
+      "plan_id": "req-1c7c7fff-01-initial",
+      "plan_digest": "17ca109e7ac2fa56a16b0d00e1b59563bc3b7a6d96ba42c347ad36ae5f054994",
+      "account": "111122223333",
+      "workspace": "lab",
+      "approver": "arb-reviewer",
+      "issued_at": 1798317638.925139,
+      "expires_at": 1798318538.925139,
+      "nonce": "b9db8799d6b7eb8f",
+      "bounds": {
+        "allowed_actions": [
+          "create"
+        ],
+        "max_changes": 6,
+        "account": "111122223333",
+        "workspace": "lab",
+        "ttl_seconds": 900
+      },
+      "signature": "bd929c71dc011d5fc13e1002fac037a237a543207a9c8ab7609aa78b30495adc"
+    },
+    "req-1c7c7fff-04-accept-sync": {
+      "plan_id": "req-1c7c7fff-04-accept-sync",
+      "plan_digest": "3bbc26571df24c039cc63a9a89813dc9ee51c9310582737e5f7999b487afe479",
+      "account": "111122223333",
+      "workspace": "lab",
+      "approver": "arb-reviewer",
+      "issued_at": 1798317638.950345,
+      "expires_at": 1798318538.950345,
+      "nonce": "4942691461326f26",
+      "bounds": {
+        "allowed_actions": [],
+        "max_changes": 0,
+        "account": "111122223333",
+        "workspace": "lab",
+        "ttl_seconds": 900
+      },
+      "signature": "87f240634e8e7333c1a6ec4c66cb1f363e053e491e613d61afc15d725915a815"
+    },
+    "req-1c7c7fff-06-drift-restore": {
+      "plan_id": "req-1c7c7fff-06-drift-restore",
+      "plan_digest": "4c7eecb9cf89283edb94795967d54ae878cf9e3e0ca619365bfce1334f597732",
+      "account": "111122223333",
+      "workspace": "lab",
+      "approver": "arb-reviewer",
+      "issued_at": 1798317638.9691331,
+      "expires_at": 1798318538.9691331,
+      "nonce": "cb758736dee77e2f",
+      "bounds": {
+        "allowed_actions": [
+          "update"
+        ],
+        "max_changes": 1,
+        "account": "111122223333",
+        "workspace": "lab",
+        "ttl_seconds": 900
+      },
+      "signature": "e174f1907db243276f28700baae5eb9791dfcf3554dfbd590e0d19f7e8b28dd5"
+    },
+    "req-1c7c7fff-08-drift-restore": {
+      "plan_id": "req-1c7c7fff-08-drift-restore",
+      "plan_digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "account": "111122223333",
+      "workspace": "lab",
+      "approver": "arb-reviewer",
+      "issued_at": 1798317638.988169,
+      "expires_at": 1798318538.988169,
+      "nonce": "42067676271bd4a9",
+      "bounds": {
+        "allowed_actions": [
+          "update"
+        ],
+        "max_changes": 1,
+        "account": "111122223333",
+        "workspace": "lab",
+        "ttl_seconds": 900
+      },
+      "signature": "68ecd59a637624709b9fefe060f61833ddc435144678c9fd2a7e043c0c6825f9"
+    },
+    "req-1c7c7fff-09-replan": {
+      "plan_id": "req-1c7c7fff-09-replan",
+      "plan_digest": "d59ae59dc3ec15ce474a20b45998a3b6caa714c0bc98cf684e0327cff50c6670",
+      "account": "111122223333",
+      "workspace": "lab",
+      "approver": "arb-reviewer",
+      "issued_at": 1798317638.9957602,
+      "expires_at": 1798318538.9957602,
+      "nonce": "a1dce770a56555fd",
+      "bounds": {
+        "allowed_actions": [
+          "update"
+        ],
+        "max_changes": 1,
+        "account": "111122223333",
+        "workspace": "lab",
+        "ttl_seconds": 900
+      },
+      "signature": "ac6ea399ae1552030a12191a3dd0281a9e6fe4bd7a20f6e330daad736f08f5f2"
+    }
+  },
+  "seq": 10,
+  "spec": {
+    "request_id": "req-1c7c7fff",
+    "request": {
+      "owner": "akash",
+      "region": "us-east-1",
+      "environment": "sandbox",
+      "budget_usd_month": 20.0,
+      "project": "sp06",
+      "want_network": true,
+      "want_storage": true,
+      "vpc_cidr": "10.20.0.0/24"
+    },
+    "name_prefix": "sp06-sandbox-7fff",
+    "required_tags": {
+      "Owner": "akash",
+      "Environment": "sandbox",
+      "Project": "sp06",
+      "ManagedBy": "terraform"
+    },
+    "needs": [
+      "network",
+      "storage"
+    ]
+  },
+  "committed_spec": {
+    "request_id": "req-1c7c7fff",
+    "request": {
+      "owner": "akash",
+      "region": "us-east-1",
+      "environment": "sandbox",
+      "budget_usd_month": 20.0,
+      "project": "sp06",
+      "want_network": true,
+      "want_storage": true,
+      "vpc_cidr": "10.20.0.0/24"
+    },
+    "name_prefix": "sp06-sandbox-7fff",
+    "required_tags": {
+      "Owner": "akash",
+      "Environment": "sandbox",
+      "Project": "sp06",
+      "ManagedBy": "terraform"
+    },
+    "needs": [
+      "network",
+      "storage"
+    ]
+  },
+  "selection": {
+    "selected": [
+      {
+        "need": "network",
+        "module_id": "network-vpc-basic",
+        "source": "network",
+        "score": 0.6308,
+        "monthly_cost_usd": 0.0,
+        "assumptions": "VPC and subnets have no list price; no NAT or data processing charges."
+      },
+      {
+        "need": "storage",
+        "module_id": "storage-s3-secure",
+        "source": "storage",
+        "score": 0.6896,
+        "monthly_cost_usd": 0.46,
+        "assumptions": "20 GB stored at $0.023 per GB-month, requests negligible."
+      }
+    ],
+    "rejected": [
+      {
+        "module_id": "network-nat-gateway",
+        "need": "network",
+        "reason": "not allowed in environment 'sandbox'"
+      },
+      {
+        "module_id": "storage-s3-public-website",
+        "need": "storage",
+        "reason": "module is not approved"
+      }
+    ],
+    "est_monthly_cost_usd": 0.46,
+    "cost_basis": "list-price assumptions per module (see catalog/corpus.json)"
+  },
+  "protected_digest": "2bec1322fe320285c39690549f1ab92a88a39f11e14481e199ef71db1f386f54",
+  "latest_plan_id": "req-1c7c7fff-10-change",
+  "drift": {
+    "drift_detected": true,
+    "items": [
+      {
+        "address": "module.network.aws_subnet.private",
+        "type": "aws_subnet",
+        "tag_added": {},
+        "tag_removed": [],
+        "tag_changed": {
+          "Environment": {
+            "from": "sandbox",
+            "to": "prod"
+          }
+        },
+        "attr_changed": {},
+        "deleted": false,
+        "security_relevant": true,
+        "decision": "restore",
+        "reason": "security-relevant change (required tag, attribute or deletion); never accepted as intentional (RB-SEC-01)"
+      }
+    ],
+    "recommendation": "restore_apply_plan",
+    "rationale": "Restore declared configuration: review and apply the saved normal plan (update-in-place only).",
+    "proposed_code_change": null,
+    "citations": [
+      "RB-DRIFT-01",
+      "RB-DRIFT-03",
+      "RB-SEC-01"
+    ],
+    "retrieved": [
+      {
+        "id": "RB-DRIFT-03",
+        "score": 0.4129
+      },
+      {
+        "id": "RB-DRIFT-01",
+        "score": 0.3538
+      }
+    ]
+  },
+  "drift_history": [
+    {
+      "ts": 1798317638.9402628,
+      "address": "module.network.aws_vpc.this",
+      "classification": "intentional",
+      "recommendation": "accept",
+      "reason": "additive non-required tag declared intentional by an operator (RB-DRIFT-02)",
+      "resolution": "accepted in code",
+      "changes": {
+        "tag_added": {
+          "CostCenter": "cc-1234"
+        },
+        "tag_removed": [],
+        "tag_changed": {},
+        "attr_changed": {},
+        "deleted": false
+      }
+    },
+    {
+      "ts": 1798317638.96739,
+      "address": "module.storage.aws_s3_bucket.this",
+      "classification": "unauthorized",
+      "recommendation": "restore",
+      "reason": "security-relevant change (required tag, attribute or deletion); never accepted as intentional (RB-SEC-01)",
+      "resolution": "restored to declared state",
+      "changes": {
+        "tag_added": {},
+        "tag_removed": [],
+        "tag_changed": {
+          "Owner": {
+            "from": "akash",
+            "to": "someone-else"
+          }
+        },
+        "attr_changed": {},
+        "deleted": false
+      }
+    },
+    {
+      "ts": 1798317638.986482,
+      "address": "module.network.aws_subnet.private",
+      "classification": "unauthorized",
+      "recommendation": "restore",
+      "reason": "security-relevant change (required tag, attribute or deletion); never accepted as intentional (RB-SEC-01)",
+      "resolution": "pending",
+      "changes": {
+        "tag_added": {},
+        "tag_removed": [],
+        "tag_changed": {
+          "Environment": {
+            "from": "sandbox",
+            "to": "prod"
+          }
+        },
+        "attr_changed": {},
+        "deleted": false
+      }
+    }
+  ],
+  "drift_refresh_plan": "req-1c7c7fff-07-drift-refresh"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "cleaned",
+  "destroyed": [
+    "module.network.aws_subnet.private",
+    "module.network.aws_vpc.this",
+    "module.storage.aws_s3_bucket.this",
+    "module.storage.aws_s3_bucket_public_access_block.this",
+    "module.storage.aws_s3_bucket_server_side_encryption_configuration.this",
+    "module.storage.aws_s3_bucket_versioning.this"
+  ],
+  "authorized_by": "cleanup-token",
+  "ts": 1798317639.040833
+}

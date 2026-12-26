@@ -1,0 +1,52 @@
+{
+  "plan": {
+    "format_version": "1.2",
+    "meta": {
+      "account": "111122223333",
+      "created_at": "2026-12-26T20:40:38+00:00",
+      "state_serial": 1,
+      "workspace": "lab"
+    },
+    "mode": "refresh_only",
+    "resource_changes": [],
+    "resource_drift": [
+      {
+        "address": "module.network.aws_vpc.this",
+        "change": {
+          "actions": [
+            "update"
+          ],
+          "after": {
+            "cidr_block": "10.20.0.0/24",
+            "enable_dns_support": true,
+            "tags": {
+              "CostCenter": "cc-1234",
+              "Environment": "sandbox",
+              "ManagedBy": "terraform",
+              "Name": "sp06-sandbox-7fff-vpc",
+              "Owner": "akash",
+              "Project": "sp06"
+            }
+          },
+          "before": {
+            "cidr_block": "10.20.0.0/24",
+            "enable_dns_support": true,
+            "tags": {
+              "Environment": "sandbox",
+              "ManagedBy": "terraform",
+              "Name": "sp06-sandbox-7fff-vpc",
+              "Owner": "akash",
+              "Project": "sp06"
+            }
+          }
+        },
+        "mode": "managed",
+        "name": "this",
+        "type": "aws_vpc"
+      }
+    ],
+    "sim": true,
+    "terraform_version": "sim-1.0"
+  },
+  "sim_plan_version": 1
+}

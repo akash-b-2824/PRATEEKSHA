@@ -1,0 +1,74 @@
+{
+  "resources": {
+    "module.network.aws_subnet.private": {
+      "attrs": {
+        "cidr_block": "10.20.0.0/26",
+        "map_public_ip_on_launch": false,
+        "tags": {
+          "Environment": "sandbox",
+          "ManagedBy": "terraform",
+          "Name": "sp06-sandbox-7fff-private",
+          "Owner": "akash",
+          "Project": "sp06"
+        }
+      },
+      "id": "subnet-83cc2a10",
+      "type": "aws_subnet"
+    },
+    "module.network.aws_vpc.this": {
+      "attrs": {
+        "cidr_block": "10.20.0.0/24",
+        "enable_dns_support": true,
+        "tags": {
+          "Environment": "sandbox",
+          "ManagedBy": "terraform",
+          "Name": "sp06-sandbox-7fff-vpc",
+          "Owner": "akash",
+          "Project": "sp06"
+        }
+      },
+      "id": "vpc-c11b1a95",
+      "type": "aws_vpc"
+    },
+    "module.storage.aws_s3_bucket.this": {
+      "attrs": {
+        "bucket": "sp06-sandbox-7fff-data-111122223333",
+        "force_destroy": false,
+        "tags": {
+          "Environment": "sandbox",
+          "ManagedBy": "terraform",
+          "Name": "sp06-sandbox-7fff-data",
+          "Owner": "akash",
+          "Project": "sp06"
+        }
+      },
+      "id": "bkt-31fa4c0b",
+      "type": "aws_s3_bucket"
+    },
+    "module.storage.aws_s3_bucket_public_access_block.this": {
+      "attrs": {
+        "block_public_acls": true,
+        "block_public_policy": true,
+        "ignore_public_acls": true,
+        "restrict_public_buckets": true
+      },
+      "id": "pab-42a5e087",
+      "type": "aws_s3_bucket_public_access_block"
+    },
+    "module.storage.aws_s3_bucket_server_side_encryption_configuration.this": {
+      "attrs": {
+        "sse_algorithm": "AES256"
+      },
+      "id": "sse-2e08c05d",
+      "type": "aws_s3_bucket_server_side_encryption_configuration"
+    },
+    "module.storage.aws_s3_bucket_versioning.this": {
+      "attrs": {
+        "status": "Enabled"
+      },
+      "id": "ver-1a94fc8d",
+      "type": "aws_s3_bucket_versioning"
+    }
+  },
+  "serial": 1
+}
